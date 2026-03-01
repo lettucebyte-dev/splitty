@@ -1,0 +1,75 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800;900&display=swap");
+
+:root {
+  --px: "Press Start 2P", monospace;
+  --body: "Nunito", system-ui, -apple-system, sans-serif;
+
+  --ink:       #3b2f45;
+  --ink-soft:  #504060;
+  --muted:     #7a6b86;
+  --faint:     #a08898;
+
+  --bg:        #fff4f9;
+  --bg2:       #f7f2ff;
+  --card:      #ffffff;
+  --card2:     #fff8fc;
+  --active-bg: #fff0f5;
+
+  --line:      #ecd6f3;
+  --line2:     #d9bfe8;
+  --line-dash: #e8c0d8;
+
+  --pink:      #ff86b6;
+  --pink-soft: #ffd0e3;
+  --pink-bg:   #f4e0f0;
+  --lav:       #b99af2;
+  --lav-soft:  #efe6ff;
+
+  --tag-bg:     #f0d8ec;
+  --tag-border: #d4b8e8;
+
+  --success:    #80b898;
+  --success-bg: #edfff5;
+
+  --shadow:    0 14px 35px rgba(45, 25, 60, 0.08);
+  --shadow-sm: 0 2px 0 rgba(45, 25, 60, 0.10);
+  --focus:     0 0 0 4px rgba(185, 154, 242, 0.18);
+
+  --r:    16px;
+  --r-sm: 10px;
+  --r-xs: 4px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--body);
+  color: var(--ink);
+  background: radial-gradient(1200px 600px at 20% 0%, var(--bg2), var(--bg));
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--lav) !important;
+  box-shadow: var(--focus);
+}
+
+/* ── Layout ── */
+#root {
+  display: flex;
+  justify-content: center;
+  padding: 12px 8px 32px;
+  min-height: 100dvh;
+}
+@media (min-width: 480px) { #root { padding: 24px 16px 48px; } }
+@media (min-width: 768px) { #root { padding: 40px 24px 60px; align-items: flex-start; } }
+
+/* ── Animations ── */
+@keyframes popIn   { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes shake   { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(5px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(2px)} }
+@keyframes copied  { 0%{opacity:0;transform:scale(.8)} 50%{opacity:1;transform:scale(1.05)} 100%{opacity:1;transform:scale(1)} }
